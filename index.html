@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystery Escape - Escape Room Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0000, #1a0000, #2d0a0a, #330808);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            animation: bloodPulse 6s ease-in-out infinite;
+        }
+
+        @keyframes bloodPulse {
+            0%, 100% { background: linear-gradient(135deg, #0a0000, #1a0000, #2d0a0a, #330808); }
+            50% { background: linear-gradient(135deg, #100000, #200505, #350d0d, #400a0a); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(20, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(139, 0, 0, 0.6);
+            border-bottom: 2px solid #8b0000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff0000, #cc0000, #990000);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+            filter: drop-shadow(0 0 10px #ff0000);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff0000;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 1);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(20, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><radialGradient id="bloodmist" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:%23ff0000;stop-opacity:0.3" /><stop offset="100%" style="stop-color:%23000;stop-opacity:1" /></radialGradient></defs><rect width="1200" height="800" fill="%23050000"/><circle cx="600" cy="400" r="300" fill="url(%23bloodmist)"/><rect x="100" y="200" width="80" height="120" fill="%23330808" opacity="0.8"/><rect x="105" y="205" width="70" height="110" fill="%23110000"/><circle cx="140" cy="260" r="8" fill="%23ff0000"/><polygon points="400,150 460,130 460,180 420,200" fill="%238b0000" opacity="0.7"/><rect x="800" y="300" width="100" height="80" fill="%231a0000" opacity="0.9"/><circle cx="850" cy="340" r="15" fill="%23cc0000" opacity="0.8"/><path d="M300,500 Q350,450 400,500 T500,500" stroke="%23ff0000" stroke-width="3" fill="none" opacity="0.6"/></svg>');
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { 
+                text-shadow: 0 0 20px rgba(255, 0, 0, 0.8); 
+            }
+            to { 
+                text-shadow: 0 0 30px rgba(255, 0, 0, 1), 
+                            0 0 40px rgba(139, 0, 0, 0.8),
+                            0 0 60px rgba(255, 0, 0, 0.4); 
+            }
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #8b0000, #ff0000, #cc0000);
+            color: #fff;
+            padding: 18px 40px;
+            border: 2px solid #ff0000;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 5px 20px rgba(139, 0, 0, 0.5);
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.7);
+            background: linear-gradient(45deg, #ff0000, #ff3333, #ff6666);
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+            background: rgba(20, 0, 0, 0.6);
+            margin: 2rem 0;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(139, 0, 0, 0.3);
+            box-shadow: 0 0 30px rgba(139, 0, 0, 0.2);
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #ff0000, #cc0000, #990000);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px #ff0000);
+        }
+
+        /* Salas Grid */
+        .salas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .sala-card {
+            background: linear-gradient(135deg, rgba(30, 0, 0, 0.9), rgba(50, 5, 5, 0.9));
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.4);
+            transition: all 0.4s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .sala-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            border-color: #ff0000;
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.4);
+        }
+
+        .sala-header {
+            height: 200px;
+            background: linear-gradient(135deg, #8b0000, #ff0000, #cc0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #fff;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .sala-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+            animation: rotate 6s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .sala-info {
+            padding: 2rem;
+        }
+
+        .sala-info h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .difficulty {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .easy { background: #28a745; color: white; }
+        .medium { background: #ffc107; color: black; }
+        .hard { background: #dc3545; color: white; }
+        .extreme { background: #6f42c1; color: white; }
+
+        .sala-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4af37;
+        }
+
+        /* Ranking Section */
+        .ranking-container {
+            background: linear-gradient(135deg, rgba(13, 13, 13, 0.9), rgba(45, 27, 61, 0.9));
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .ranking-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-button {
+            background: rgba(212, 175, 55, 0.1);
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-button.active,
+        .tab-button:hover {
+            background: #d4af37;
+            color: #000;
+        }
+
+        .ranking-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 4px solid #d4af37;
+            transition: all 0.3s;
+        }
+
+        .ranking-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateX(10px);
+        }
+
+        .rank-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d4af37;
+            margin-right: 20px;
+            min-width: 50px;
+        }
+
+        .rank-number.gold { color: #ffd700; }
+        .rank-number.silver { color: #c0c0c0; }
+        .rank-number.bronze { color: #cd7f32; }
+
+        .team-info {
+            flex-grow: 1;
+        }
+
+        .team-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .team-time {
+            color: #d4af37;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        /* Reservation Form */
+        .reservation-form {
+            background: linear-gradient(135deg, rgba(13, 13, 13, 0.9), rgba(45, 27, 61, 0.9));
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #d4af37;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .time-slots-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .time-slot {
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            color: #d4af37;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .time-slot:hover:not(.occupied) {
+            background: rgba(212, 175, 55, 0.2);
+            transform: scale(1.05);
+        }
+
+        .time-slot.occupied {
+            background: rgba(220, 53, 69, 0.2);
+            border-color: #dc3545;
+            color: #dc3545;
+            cursor: not-allowed;
+        }
+
+        .time-slot.selected {
+            background: #d4af37;
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Efectos de terror adicionales */
+        @keyframes bloodFlash {
+            0% { background: linear-gradient(135deg, #0a0000, #1a0000, #2d0a0a, #330808); }
+            50% { background: linear-gradient(135deg, #330000, #660000, #990000, #cc0000); }
+            100% { background: linear-gradient(135deg, #0a0000, #1a0000, #2d0a0a, #330808); }
+        }
+
+        .reservation-status {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.3), rgba(255, 0, 0, 0.2));
+            color: #ff6666;
+            border: 2px solid #8b0000;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 2rem;
+            display: none;
+            animation: pulseRed 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseRed {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(139, 0, 0, 0.4);
+                border-color: #8b0000;
+            }
+            50% { 
+                box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+                border-color: #ff0000;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: #1a0000;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 2px solid #8b0000;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .form-row { grid-template-columns: 1fr; }
+            .ranking-tabs { flex-direction: column; }
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">💀 DARK ESCAPE</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#salas">Salas</a></li>
+                <li><a href="#ranking">Ranking</a></li>
+                <li><a href="#reservar">Reservar</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>¿Sobrevivirás al Terror?</h1>
+            <p>Enfréntate a tus peores pesadillas en las experiencias de escape room más terroríficas</p>
+            <a href="#reservar" class="cta-button">Reservar Experiencia</a>
+        </div>
+    </section>
+
+    <section class="section" id="salas">
+        <div class="container">
+            <h2>🏚️ Salas del Terror</h2>
+            <div class="salas-grid">
+                <div class="sala-card">
+                    <div class="sala-header">💀</div>
+                    <div class="sala-info">
+                        <h3>La Mansión Sangrienta</h3>
+                        <span class="difficulty medium">Intermedio</span>
+                        <p>Una mansión abandonada donde una familia fue brutalmente asesinada. Los espíritus vengativos te persiguen mientras buscas la verdad.</p>
+                        <div class="sala-stats">
+                            <div class="stat">
+                                <div class="stat-value">60</div>
+                                <div>Minutos</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">2-6</div>
+                                <div>Jugadores</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">45%</div>
+                                <div>Supervivencia</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">⚠️ 18+</div>
+                                <div>Edad</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sala-card">
+                    <div class="sala-header">🔪</div>
+                    <div class="sala-info">
+                        <h3>El Psicópata de Medianoche</h3>
+                        <span class="difficulty hard">Difícil</span>
+                        <p>Atrapados en el refugio de un asesino serial. Escapad antes de que regrese... o convertíos en su próxima víctima.</p>
+                        <div class="sala-stats">
+                            <div class="stat">
+                                <div class="stat-value">75</div>
+                                <div>Minutos</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">3-8</div>
+                                <div>Jugadores</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">25%</div>
+                                <div>Supervivencia</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">⚠️ 21+</div>
+                                <div>Edad</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sala-card">
+                    <div class="sala-header">🧟‍♂️</div>
+                    <div class="sala-info">
+                        <h3>Apocalipsis Zombie</h3>
+                        <span class="difficulty extreme">Extremo</span>
+                        <p>La epidemia zombie ha comenzado. Encontrad la cura en el laboratorio infectado antes de que os devoren vivos.</p>
+                        <div class="sala-stats">
+                            <div class="stat">
+                                <div class="stat-value">90</div>
+                                <div>Minutos</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4-10</div>
+                                <div>Jugadores</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">15%</div>
+                                <div>Supervivencia</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">⚠️ 18+</div>
+                                <div>Edad</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sala-card">
+                    <div class="sala-header">👻</div>
+                    <div class="sala-info">
+                        <h3>El Orfanato Embrujado</h3>
+                        <span class="difficulty easy">Principiante</span>
+                        <p>Un antiguo orfanato donde los niños nunca crecieron. Sus risas infantiles aún resuenan en los pasillos oscuros.</p>
+                        <div class="sala-stats">
+                            <div class="stat">
+                                <div class="stat-value">45</div>
+                                <div>Minutos</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">2-5</div>
+                                <div>Jugadores</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">70%</div>
+                                <div>Supervivencia</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">⚠️ 16+</div>
+                                <div>Edad</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sala-card">
+                    <div class="sala-header">⚰️</div>
+                    <div class="sala-info">
+                        <h3>Cementerio Maldito</h3>
+                        <span class="difficulty medium">Intermedio</span>
+                        <p>Una noche en el cementerio más antiguo de la ciudad. Los muertos han despertado y quieren compañía eterna.</p>
+                        <div class="sala-stats">
+                            <div class="stat">
+                                <div class="stat-value">65</div>
+                                <div>Minutos</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">2-6</div>
+                                <div>Jugadores</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">55%</div>
+                                <div>Supervivencia</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">⚠️ 18+</div>
+                                <div>Edad</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sala-card">
+                    <div class="sala-header">🩸</div>
+                    <div class="sala-info">
+                        <h3>Ritual Satánico</h3>
+                        <span class="difficulty hard">Difícil</span>
+                        <p>Una secta ha iniciado un ritual para invocar demonios. Detened la ceremonia antes de que abran las puertas del infierno.</p>
+                        <div class="sala-stats">
+                            <div class="stat">
+                                <div class="stat-value">70</div>
+                                <div>Minutos</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">3-7</div>
+                                <div>Jugadores</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">35%</div>
+                                <div>Supervivencia</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">⚠️ 21+</div>
+                                <div>Edad</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="ranking">
+        <div class="container">
+            <h2>☠️ Supervivientes del Horror</h2>
+            <div class="ranking-container">
+                <div class="ranking-tabs">
+                    <button class="tab-button active" onclick="showRanking('general')">Supervivientes</button>
+                    <button class="tab-button" onclick="showRanking('mansion')">Mansión Sangrienta</button>
+                    <button class="tab-button" onclick="showRanking('psicopata')">Psicópata</button>
+                    <button class="tab-button" onclick="showRanking('zombie')">Apocalipsis Zombie</button>
+                </div>
+                
+                <div id="ranking-general" class="ranking-list">
+                    <div class="ranking-item">
+                        <div class="rank-number gold">1°</div>
+                        <div class="team-info">
+                            <div class="team-name">Los Inmortales</div>
+                            <div>Psicópata de Medianoche</div>
+                        </div>
+                        <div class="team-time">💀 72:45</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-number silver">2°</div>
+                        <div class="team-info">
+                            <div class="team-name">Cazadores de Demonios</div>
+                            <div>Ritual Satánico</div>
+                        </div>
+                        <div class="team-time">💀 68:12</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-number bronze">3°</div>
+                        <div class="team-info">
+                            <div class="team-name">Exterminadores</div>
+                            <div>Apocalipsis Zombie</div>
+                        </div>
+                        <div class="team-time">💀 85:33</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-number">4°</div>
+                        <div class="team-info">
+                            <div class="team-name">Susurradores</div>
+                            <div>Mansión Sangrienta</div>
+                        </div>
+                        <div class="team-time">💀 58:45</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-number">5°</div>
+                        <div class="team-info">
+                            <div class="team-name">Espíritus Valientes</div>
+                            <div>Orfanato Embrujado</div>
+                        </div>
+                        <div class="team-time">💀 42:18</div>
+                    </div>
+                </div>
+
+                <div id="ranking-mansion" class="ranking-list hidden">
+                    <div class="ranking-item">
+                        <div class="rank-number gold">1°</div>
+                        <div class="team-info">
+                            <div class="team-name">Susurradores</div>
+                            <div>6 jugadores sobrevivientes</div>
+                        </div>
+                        <div class="team-time">💀 58:45</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-number silver">2°</div>
+                        <div class="team-info">
+                            <div class="team-name">Sangre Fría</div>
+                            <div>4 jugadores sobrevivientes</div>
+                        </div>
+                        <div class="team-time">💀 59:22</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-number bronze">3°</div>
+                        <div class="team-info">
+                            <div class="team-name">Almas Perdidas</div>
+                            <div>5 jugadores sobrevivientes</div>
+                        </div>
+                        <div class="team-time">💀 60:01</div>
+                    </div>
+                </div>
+
+                <div id="ranking-psicopata" class="ranking-list hidden">
+                    <div class="ranking-item">
+                        <div class="rank-number gold">1°</div>
+                        <div class="team-info">
+                            <div class="team-name">Los Inmortales</div>
+                            <div>7 jugadores sobrevivientes</div>
+                        </div>
+                        <div class="team-time">💀 72:45</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-number silver">2°</div>
+                        <div class="team-info">
+                            <div class="team-name">Sin Miedo</div>
+                            <div>6 jugadores sobrevivientes</div>
+                        </div>
+                        <div class="team-time">💀 74:12</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-number bronze">3°</div>
+                        <div class="team-info">
+                            <div class="team-name">Corazones de Acero</div>
+                            <div>8 jugadores sobrevivientes</div>
+                        </div>
+                        <div class="team-time">💀 74:58</div>
+                    </div>
+                </div>
+
+                <div id="ranking-zombie" class="ranking-list hidden">
+                    <div class="ranking-item">
+                        <div class="rank-number gold">1°</div>
+                        <div class="team-info">
+                            <div class="team-name">Escape Artists</div>
+                            <div>8 jugadores</div>
+                        </div>
+                        <div class="team-time">67:33</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-number silver">2°</div>
+                        <div class="team-info">
+                            <div class="team-name">Zombie Hunters</div>
+                            <div>10 jugadores</div>
+                        </div>
+                        <div class="team-time">72:18</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-number bronze">3°</div>
+                        <div class="team-info">
+                            <div class="team-name">Survivors United</div>
+                            <div>6 jugadores</div>
+                        <div class="team-time">81:55</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="reservar">
+        <div class="container">
+            <h2>👻 Reserva tu Pesadilla</h2>
+            <form class="reservation-form" id="bookingForm">
+                <div class="form-group">
+                    <label for="sala">Selecciona la Sala:</label>
+                    <select id="sala" name="sala" required>
+                        <option value="">--- Seleccionar Sala ---</option>
+                        <option value="mansion">La Mansión Sangrienta</option>
+                        <option value="psicopata">El Psicópata de Medianoche</option>
+                        <option value="zombie">Apocalipsis Zombie</option>
+                        <option value="orfanato">El Orfanato Embrujado</option>
+                        <option value="cementerio">Cementerio Maldito</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fecha">Fecha:</label>
+                        <input type="date" id="fecha" name="fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jugadores">Número de Jugadores:</label>
+                        <input type="number" id="jugadores" name="jugadores" min="2" max="10" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="horario">Selecciona un Horario:</label>
+                    <div id="timeSlots" class="time-slots-container">
+                                            </div>
+                </div>
+                <div class="form-group">
+                    <label for="nombre">Tu Nombre de Superviviente:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Tu Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <button type="submit" class="cta-button">Confirmar Reserva</button>
+            </form>
+            <div id="reservationStatus" class="reservation-status"></div>
+        </div>
+    </section>
+
+    <section class="section" id="contacto">
+        <div class="container">
+            <h2>📞 Contáctanos si te atreves</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem;">Si tienes alguna pregunta, no dudes en comunicarte con nosotros. No prometemos que nuestros fantasmas te dejen responder.</p>
+            <div class="contact-info" style="text-align: center;">
+                <p>📍 <strong>Dirección:</strong> Calle del Infierno, 666, Ciudad del Miedo</p>
+                <p>📞 <strong>Teléfono:</strong> +1 (666) 123-4567</p>
+                <p>📧 <strong>Email:</strong> contacto@darkescape.com</p>
+                <p>⏰ <strong>Horario:</strong> Abierto hasta la medianoche (y más allá)</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Dark Escape. Todos los derechos reservados... si es que sobrevives. 😈</p>
+        </div>
+    </footer>
+
+    <script>
+        function showRanking(rankingId) {
+            // Oculta todos los rankings
+            const allRankings = document.querySelectorAll('.ranking-list');
+            allRankings.forEach(ranking => ranking.classList.add('hidden'));
+
+            // Muestra el ranking seleccionado
+            const selectedRanking = document.getElementById('ranking-' + rankingId);
+            if (selectedRanking) {
+                selectedRanking.classList.remove('hidden');
+            }
+
+            // Actualiza el estado de los botones
+            const allButtons = document.querySelectorAll('.tab-button');
+            allButtons.forEach(button => button.classList.remove('active'));
+            const activeButton = document.querySelector(`.tab-button[onclick="showRanking('${rankingId}')"]`);
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+        }
+
+        const timeSlotsContainer = document.getElementById('timeSlots');
+        const salaSelect = document.getElementById('sala');
+        const fechaInput = document.getElementById('fecha');
+        const bookingForm = document.getElementById('bookingForm');
+        const reservationStatus = document.getElementById('reservationStatus');
+
+        const mockBookings = {
+            '2025-10-31': {
+                'mansion': ['19:00', '20:30'],
+                'psicopata': ['21:00'],
+                'zombie': ['22:00']
+            }
+        };
+
+        function generateTimeSlots() {
+            const selectedSala = salaSelect.value;
+            const selectedFecha = fechaInput.value;
+            const bookedSlots = mockBookings[selectedFecha] ? mockBookings[selectedFecha][selectedSala] || [] : [];
+            timeSlotsContainer.innerHTML = '';
+            
+            const horarios = ['18:00', '19:00', '20:00', '21:00', '22:00', '23:00'];
+            
+            horarios.forEach(horario => {
+                const isOccupied = bookedSlots.includes(horario);
+                const timeSlot = document.createElement('div');
+                timeSlot.classList.add('time-slot');
+                timeSlot.textContent = horario;
+                if (isOccupied) {
+                    timeSlot.classList.add('occupied');
+                } else {
+                    timeSlot.addEventListener('click', () => {
+                        const allSlots = document.querySelectorAll('.time-slot');
+                        allSlots.forEach(slot => slot.classList.remove('selected'));
+                        timeSlot.classList.add('selected');
+                    });
+                }
+                timeSlotsContainer.appendChild(timeSlot);
+            });
+        }
+
+        salaSelect.addEventListener('change', generateTimeSlots);
+        fechaInput.addEventListener('change', generateTimeSlots);
+
+        bookingForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const selectedSlot = document.querySelector('.time-slot.selected');
+            const sala = salaSelect.value;
+            const fecha = fechaInput.value;
+            const nombre = document.getElementById('nombre').value;
+
+            if (!selectedSlot) {
+                reservationStatus.textContent = '❌ Por favor, selecciona un horario.';
+                reservationStatus.style.display = 'block';
+                return;
+            }
+
+            const horario = selectedSlot.textContent;
+
+            // Simular la reserva exitosa
+            setTimeout(() => {
+                // Actualizar mock bookings
+                if (!mockBookings[fecha]) {
+                    mockBookings[fecha] = {};
+                }
+                if (!mockBookings[fecha][sala]) {
+                    mockBookings[fecha][sala] = [];
+                }
+                mockBookings[fecha][sala].push(horario);
+
+                reservationStatus.innerHTML = `✅ ¡Reserva confirmada, <strong>${nombre}</strong>!<br>Te esperamos para enfrentarte a <strong>${document.querySelector(`#sala option[value="${sala}"]`).textContent}</strong> el <strong>${fecha}</strong> a las <strong>${horario}</strong>.`;
+                reservationStatus.style.display = 'block';
+
+                // Volver a generar los horarios para reflejar la reserva
+                generateTimeSlots();
+                bookingForm.reset();
+            }, 1000);
+        });
+
+        // Inicializar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            showRanking('general');
+            const today = new Date().toISOString().split('T')[0];
+            fechaInput.min = today;
+            generateTimeSlots(); // Genera los horarios iniciales (vacíos)
+        });
+    </script>
+
+</body>
+</html>
